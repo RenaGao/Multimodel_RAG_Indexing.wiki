@@ -9,5 +9,7 @@
 6. You should be able to run all files.
 7. Update requirements.txt for new dependencies.
 
+(Note: python version, I'm using 3.12.10, python3 should be alright)
+
 
 
