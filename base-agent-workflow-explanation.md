@@ -31,6 +31,48 @@ Each **key** is a user ID,
 and the **value** is a list of natural-language questions for that user.
 
 
+### Extending the Input Format
+
+If future experiments require a different input format,  
+we can easily upgrade the helper functions responsible for loading data:
+
+<img width="657" height="420" alt="Helper Functions" src="https://github.com/user-attachments/assets/b7d90014-9f1b-48b7-964c-603b76259986" />
+
+These functions — `load_all_questions()` and `load_all_users()` —  
+currently read data from a JSON file with user-based question lists.
+
+### Creating Agents for Each User
+
+After loading all user data,  
+the system loops through each user and dynamically **creates a set of three agents** that simulate a shopping conversation.
+
+<img width="924" height="600" alt="Agent Creation" src="https://github.com/user-attachments/assets/27399836-0422-45ea-a745-b19bfc4990ff" />
+
+For each user:
+
+| Agent | Description |
+|--------|--------------|
+| **`UserProxyAgent`** | Simulates the user input and starts the conversation flow |
+| **`RecommenderAgent`** | Provides personalized product recommendations based on user questions |
+| **`ReasonerAgent`** | Explains the rationale behind the recommendations |
+
+All agents share the same **model configuration** (e.g., `qwen/qwen3-vl-8b-instruct` through OpenRouter),  
+but they differ in their **system messages** and **functional roles**.
+
+Each agent is placed into a `GroupChat`,  
+and a `GroupChatManager` coordinates message passing and ensures the correct speaking order.
+
+
+### Running the Workflow
+
+Once all agents are instantiated and grouped,  
+the system simulates a **real user query** and executes the defined multi-agent workflow.
+
+<img width="1073" height="735" alt="Conversation Execution" src="https://github.com/user-attachments/assets/afb6542a-acb4-40c2-a1db-02be4681dee1" />
+
+Each question from the user is passed into the agent group in a **deterministic sequence**, ensuring consistency and reproducibility across runs.
+
+
 ### Agent Output Example JSON:
 ```json
 {
