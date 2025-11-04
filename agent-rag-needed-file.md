@@ -8,7 +8,7 @@
 
 For dialogue history agent: the agent aims to get user preference at first.
 
-2. recommend agent will input user_query:str, user_label:str, top_k:int (no need to fix top_k for now), rag search user meta data and user review.
+2. recommend agent will input user_query:str, user_labels: List[str] (user label could have one or many), top_k:int (no need to fix top_k for now), rag search user meta data and user review.
 
 For recommend agent: the agent aims to get user meta data and based on the data give recommendations.
 
